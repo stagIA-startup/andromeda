@@ -1,0 +1,140 @@
+site_name: Andromeda
+site_description: Automação inteligente de TI integrada a sistemas ITSM existentes
+strict: true
+theme:
+  name: material
+  language: pt-BR
+  font: false
+  logo: assets/brand/orbit.svg
+  favicon: assets/brand/orbit.svg
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Ativar tema claro
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Ativar tema escuro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.tracking
+    - toc.follow
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search:
+      lang: pt
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+extra_css:
+  - assets/stylesheets/extra.css
+nav:
+  - Início: index.md
+  - Visão Geral:
+      - visao-geral/index.md
+      - Apresentação: visao-geral/apresentacao.md
+      - Objetivos: visao-geral/objetivos.md
+      - Escopo: visao-geral/escopo.md
+      - Stakeholders: visao-geral/stakeholders.md
+  - Engenharia de Requisitos:
+      - requisitos/index.md
+      - Funcionais por módulo:
+          - requisitos/funcionais.md
+          - Integração ITSM: requisitos/funcionais/chamados.md
+          - Identidades: requisitos/funcionais/identidades.md
+          - Rede: requisitos/funcionais/rede.md
+          - Monitoramento: requisitos/funcionais/monitoramento.md
+          - Multiagentes: requisitos/funcionais/multiagentes.md
+          - Painel administrativo: requisitos/funcionais/painel.md
+          - Segurança: requisitos/funcionais/seguranca.md
+          - Auditoria: requisitos/funcionais/auditoria.md
+          - Multiempresa: requisitos/funcionais/multiempresa.md
+      - Não funcionais: requisitos/nao-funcionais.md
+      - Regras de negócio: requisitos/regras-negocio.md
+      - Revisão ITSM: requisitos/historico-chamados.md
+      - Critérios de aceitação: requisitos/criterios-aceitacao.md
+      - Casos de uso: requisitos/casos-de-uso.md
+      - Matriz de rastreabilidade: requisitos/matriz-rastreabilidade.md
+  - Arquitetura:
+      - arquitetura/index.md
+      - Visão de referência: arquitetura/visao-geral.md
+      - Arquitetura de Repositórios: desenvolvimento/repositorios.md
+      - Multiagentes: arquitetura/multiagentes.md
+      - Orquestrador: arquitetura/orquestrador.md
+      - Execução controlada: arquitetura/execucao-controlada.md
+      - Adaptadores ITSM: arquitetura/adaptadores-itsm.md
+      - Integrações: arquitetura/integracoes.md
+      - Fluxos: arquitetura/fluxos.md
+      - Decisões arquiteturais:
+          - arquitetura/decisoes/index.md
+          - ADR-001 — Integração ITSM: arquitetura/decisoes/001-integracao-itsm.md
+  - Módulos:
+      - modulos/index.md
+      - Integração ITSM: modulos/chamados.md
+      - Conversas no ITSM: modulos/conversas-itsm.md
+      - Active Directory: modulos/active-directory.md
+      - Equipamentos de rede: modulos/equipamentos-rede.md
+      - Monitoramento: modulos/monitoramento.md
+      - Painel administrativo: modulos/painel-administrativo.md
+  - Infraestrutura e Laboratório:
+      - infraestrutura/index.md
+      - Laboratório corporativo: infraestrutura/laboratorio.md
+      - E-mail de testes e ITSM: infraestrutura/email-testes.md
+      - Rede e topologia: infraestrutura/rede.md
+      - Perfis de rede: infraestrutura/perfis-rede.md
+      - Fluxos de integração: infraestrutura/fluxos.md
+      - Cenários de teste: infraestrutura/cenarios.md
+      - Docker: infraestrutura/docker.md
+      - Ambientes: infraestrutura/ambientes.md
+  - Segurança:
+      - seguranca/index.md
+      - Autenticação: seguranca/autenticacao.md
+      - Autorização: seguranca/autorizacao.md
+      - Catálogo de autonomia: seguranca/catalogo-operacoes.md
+      - Aprovações: seguranca/aprovacoes.md
+      - Auditoria: seguranca/auditoria.md
+  - Desenvolvimento:
+      - desenvolvimento/index.md
+      - Execução local: desenvolvimento/executar.md
+      - Tecnologias: desenvolvimento/tecnologias.md
+      - Definition of Done: desenvolvimento/definition-of-done.md
+      - Estratégia de testes: desenvolvimento/estrategia-testes.md
+      - Aprendizados externos: desenvolvimento/referencias-externas.md
+      - Créditos das imagens: desenvolvimento/creditos.md
+  - Produto e Roadmap:
+      - produto/index.md
+      - MVP: produto/mvp.md
+      - Modelo de negócio: produto/modelo-negocio.md
+      - Roadmap: desenvolvimento/roadmap.md
