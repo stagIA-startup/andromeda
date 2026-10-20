@@ -1,6 +1,6 @@
-# Integração e automação de chamados ITSM
+# Integração e automação de chamados Help-Desk
 
-A plataforma automatiza chamados de um **ITSM externo**, que permanece como fonte oficial do atendimento. A decisão de produto foi confirmada pela equipe; os requisitos e conectores abaixo continuam **Propostos**, sem evidências de implementação. IDs e casos CT-RF foram preservados.
+A plataforma automatiza chamados de um **HELP-DESK externo**, que permanece como fonte oficial do atendimento. A decisão de produto foi confirmada pela equipe; os requisitos e conectores abaixo continuam **Propostos**, sem evidências de implementação. IDs e casos CT-RF foram preservados.
 
 [← Todos os módulos](../funcionais.md) · [Contrato dos adaptadores](../../arquitetura/adaptadores-itsm.md) · [Histórico da revisão](../historico-chamados.md)
 
