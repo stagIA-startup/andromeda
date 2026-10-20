@@ -6,7 +6,7 @@ A plataforma automatiza chamados de um **HELP-DESK externo**, que permanece como
 
 | Requisito | Prioridade sugerida | Estado |
 |---|---|---|
-| [RF001 — Receber novos chamados de um ITSM externo](#rf001) | Must | Proposto |
+| [RF001 — Receber novos chamados de um Help-Desk externo](#rf001) | Must | Proposto |
 | [RF002 — Consultar chamado externo e estado da automação](#rf002) | Must | Proposto |
 | [RF003 — Normalizar conteúdo, solicitantes e anexos do ITSM](#rf003) | Should | Proposto |
 | [RF004 — Classificar chamados externos com IA](#rf004) | Must | Proposto |
