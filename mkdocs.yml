@@ -1,4 +1,5 @@
 site_name: Andromeda
+site_url: https://stagia-startup.github.io/andromeda/
 site_description: Automação inteligente de TI integrada a sistemas ITSM existentes
 strict: true
 theme:

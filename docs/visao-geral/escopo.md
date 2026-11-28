@@ -18,6 +18,6 @@ O ITSM externo é a fonte oficial do atendimento. A plataforma mantém estado de
 
 ## Fora desta entrega documental
 
-Não há implementação de backend, frontend ou agentes; provisionamento real do laboratório; configuração de publicação; ou certificação de segurança e conformidade. A documentação descreve essas capacidades como propostas.
+Não há implementação de backend, frontend ou agentes; provisionamento real do laboratório; ou certificação de segurança e conformidade. A documentação descreve essas capacidades como propostas. A publicação deste portal de documentação está configurada via GitHub Actions para o GitHub Pages.
 
 Consulte o [MVP](../produto/mvp.md) para o recorte e o [roadmap](../desenvolvimento/roadmap.md) para os critérios de passagem.

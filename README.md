@@ -72,12 +72,21 @@ python scripts/docs.py build --strict
 
 No Windows, substitua `python` por `.\.venv\Scripts\python.exe`.
 
-O HTML fica em `site/`, ignorado pelo Git. O modo estrito faz a geração falhar quando encontra avisos de configuração ou links. Não há configuração de publicação pública nem GitHub Pages.
+O HTML fica em `site/`, ignorado pelo Git. O modo estrito faz a geração falhar quando encontra avisos de configuração ou links.
+
+## 5. Publicar no GitHub Pages
+
+O workflow `.github/workflows/deploy.yml` instala as dependências com Python 3.12, valida a documentação em modo estrito e publica o conteúdo de `site/` no GitHub Pages a cada push na branch `main`. Também pode ser executado manualmente em **Actions → Deploy MkDocs → Run workflow**.
+
+No repositório do GitHub, selecione **Settings → Pages → Build and deployment → Source → GitHub Actions**. Depois, envie as alterações para `main` e acompanhe a execução na aba **Actions**.
+
+Após o primeiro deploy bem-sucedido, a documentação estará em <https://stagia-startup.github.io/andromeda/>. Não é necessário criar a branch `gh-pages` nem manter o servidor local em execução.
 
 ## Estrutura do repositório
 
 ```text
 andromeda/
+├── .github/workflows/deploy.yml # Publicação automática no GitHub Pages
 ├── docs/
 │   ├── index.md                 # Homepage
 │   ├── assets/                  # Marca, CSS e fotografias locais
