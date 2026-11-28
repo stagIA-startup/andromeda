@@ -2,7 +2,7 @@
 
 Andromeda é o repositório de documentação de uma plataforma de automação inteligente de TI com IA, integrada aos sistemas ITSM existentes nas empresas. Agentes especializados apoiariam equipes de suporte na análise de chamados, administração de identidades, diagnóstico de rede e monitoramento.
 
-A ideia surgiu de um TCC, mas a startup é uma iniciativa independente, voltada ao desenvolvimento de um produto SaaS B2B. A plataforma será construída com código próprio, sem reutilizar código do trabalho acadêmico.
+A ideia surgiu de um TCC, mas a startup é uma iniciativa independente, voltada ao desenvolvimento de um produto SaaS B2B. A plataforma será construída com código próprio.
 
 ## Atendimento integrado
 
