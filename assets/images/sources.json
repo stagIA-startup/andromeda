@@ -1,0 +1,114 @@
+[
+  {
+    "name": "andromeda",
+    "id": "heic1502a",
+    "title": "Sharpest ever view of the Andromeda Galaxy",
+    "credit": "NASA, ESA, J. Dalcanton (University of Washington, USA), B. F. Williams (University of Washington, USA), L. C. Johnson (University of Washington, USA), the PHAT team, and R. Gendler.",
+    "source": "https://esahubble.org/images/heic1502a/",
+    "download": "https://cdn.esahubble.org/archives/images/screen/heic1502a.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "policy": "https://esahubble.org/copyright/",
+    "file": "andromeda.webp",
+    "dimensions": [
+      800,
+      256
+    ],
+    "bytes": 20442
+  },
+  {
+    "name": "whirlpool",
+    "id": "heic0506a",
+    "title": "Out of this whirl: The Whirlpool Galaxy (M51) and companion galaxy",
+    "credit": "NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)",
+    "source": "https://esahubble.org/images/heic0506a/",
+    "download": "https://cdn.esahubble.org/archives/images/screen/heic0506a.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "policy": "https://esahubble.org/copyright/",
+    "file": "whirlpool.webp",
+    "dimensions": [
+      800,
+      555
+    ],
+    "bytes": 31732
+  },
+  {
+    "name": "sombrero",
+    "id": "opo0328a",
+    "title": "Hubble mosaic of the majestic Sombrero Galaxy",
+    "credit": "NASA/ESA and The Hubble Heritage Team (STScI/AURA)",
+    "source": "https://esahubble.org/images/opo0328a/",
+    "download": "https://cdn.esahubble.org/archives/images/screen/opo0328a.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "policy": "https://esahubble.org/copyright/",
+    "file": "sombrero.webp",
+    "dimensions": [
+      800,
+      448
+    ],
+    "bytes": 12256
+  },
+  {
+    "name": "triangulum",
+    "id": "heic1901a",
+    "title": "The sharpest view ever of the Triangulum Galaxy",
+    "credit": "NASA, ESA, and M. Durbin, J. Dalcanton, and B. F. Williams (University of Washington)",
+    "source": "https://esahubble.org/images/heic1901a/",
+    "download": "https://cdn.esahubble.org/archives/images/screen/heic1901a.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "policy": "https://esahubble.org/copyright/",
+    "file": "triangulum.webp",
+    "dimensions": [
+      800,
+      450
+    ],
+    "bytes": 65886
+  },
+  {
+    "name": "centaurus",
+    "id": "heic1415a",
+    "title": "Centaurus A halo",
+    "credit": "Image credit: ESA/Hubble, NASA, Digitized Sky Survey, MPG/ESO Acknowledgement: Davide de Martin",
+    "source": "https://esahubble.org/images/heic1415a/",
+    "download": "https://cdn.esahubble.org/archives/images/screen/heic1415a.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "policy": "https://esahubble.org/copyright/",
+    "file": "centaurus.webp",
+    "dimensions": [
+      800,
+      415
+    ],
+    "bytes": 54054
+  },
+  {
+    "name": "cartwheel",
+    "id": "potw1036a",
+    "title": "Doing cartwheels to celebrate the end of an era",
+    "credit": "ESA/Hubble & NASA",
+    "source": "https://esahubble.org/images/potw1036a/",
+    "download": "https://cdn.esahubble.org/archives/images/screen/potw1036a.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "policy": "https://esahubble.org/copyright/",
+    "file": "cartwheel.webp",
+    "dimensions": [
+      731,
+      560
+    ],
+    "bytes": 24634
+  },
+  {
+    "name": "pinwheel-lab",
+    "id": "heic0602a",
+    "title": "Largest ever galaxy portrait - stunning HD image of Pinwheel Galaxy",
+    "credit": "Image: European Space Agency & NASA\r\nAcknowledgements:\r\nProject Investigators for the original Hubble data: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), and Y.-H. Chu (University of Illinois, Urbana)\r\nImage processing: Davide De Martin (ESA/Hubble)\r\nCFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum\r\nNOAO image: George Jacoby, Bruce Bohannan, Mark Hanna/NOAO/AURA/NSF",
+    "source": "https://esahubble.org/images/heic0602a/",
+    "download": "https://cdn.esahubble.org/archives/images/screen/heic0602a.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "policy": "https://esahubble.org/copyright/",
+    "file": "pinwheel-lab.webp",
+    "dimensions": [
+      716,
+      560
+    ],
+    "bytes": 41772
+  }
+]
