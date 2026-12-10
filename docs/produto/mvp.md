@@ -1,6 +1,6 @@
 # MVP proposto
 
-O MVP deve provar uma coisa: **um chamado aberto no GLPI vira uma ação correta e autorizada no Active Directory, e o resultado volta ao mesmo chamado.**
+O MVP deve provar uma coisa: **um chamado aberto na ferramenta de help desk vira uma ação correta e autorizada no Active Directory, e o resultado volta ao mesmo chamado.**
 
 Recorte candidato para validação pela equipe. **Não aprovado nem implementado.** As metas numéricas desta página são propostas.
 
@@ -8,13 +8,13 @@ Recorte candidato para validação pela equipe. **Não aprovado nem implementado
 
 ```mermaid
 flowchart TD
-    A[Chamado ou e-mail no GLPI] --> B[Conector lê e normaliza]
+    A[Chamado ou e-mail na ferramenta de help desk] --> B[Conector lê e normaliza]
     B --> C[IA escolhe a operação e preenche os parâmetros]
     C --> D[Validador e política conferem]
     D -->|Exige aprovação| E[Administrador decide no painel]
     D -->|Permitida| F[Executor age no AD]
     E -->|Aprovada e revalidada| F
-    E -->|Rejeitada| H[Resultado publicado no GLPI]
+    E -->|Rejeitada| H[Resultado publicado na ferramenta de help desk]
     D -->|Inválida ou proibida| H
     F --> G[Consulta independente confirma]
     G --> H
@@ -26,13 +26,13 @@ A IA não executa comandos livres. Ela escolhe uma operação do [catálogo](../
 
 | Bloco | Entrega | Requisitos |
 |---|---|---|
-| Integração com o GLPI | Receber, normalizar, deduplicar, responder e transferir ao técnico | RF001–RF008, RF010–RF011, RF014–RF015 |
+| Integração com a ferramenta de help desk | Receber, normalizar, deduplicar, responder e transferir ao técnico | RF001–RF008, RF010–RF011, RF014–RF015 |
 | Identidades | Criar e consultar usuário em OU de laboratório | RF016–RF017, RF025, RF028 |
 | Agentes | Interpretar, selecionar agente, validar, executar e verificar | RF051–RF053, RF056–RF063, RF066–RF067 |
 | Painel | Acompanhar chamados e etapas, aprovar, rejeitar e consultar auditoria | RF069, RF071, RF073–RF076, RF084 |
 | Segurança e auditoria | Autenticação, papéis, aprovação vinculada à operação, registros e avisos | RF091, RF093–RF098, RF100, RF102–RF105, RF112–RF113 |
 
-A ingestão começa por consulta periódica, com retomada após falha. O webhook é validado depois, se a versão escolhida do GLPI oferecer. Dois adaptadores simulados verificam que os agentes não dependem do fornecedor, sem declarar suporte real a um segundo ITSM. Detalhes na [matriz](../requisitos/matriz-rastreabilidade.md) e no [roteiro de e-mail e GLPI](../infraestrutura/email-testes.md).
+A ingestão começa por consulta periódica, com retomada após falha. O webhook é validado depois, se a versão escolhida da ferramenta de help desk oferecer. Dois adaptadores simulados verificam que os agentes não dependem do fornecedor, sem declarar suporte real a um segundo ITSM. Detalhes na [matriz](../requisitos/matriz-rastreabilidade.md) e no [roteiro de e-mail e ferramenta de help desk](../infraestrutura/email-testes.md).
 
 !!! note "Preparar agora para várias empresas"
     O MVP atende uma única organização de teste. Mesmo assim, execuções, filas, políticas e auditoria devem nascer com o identificador da organização. Incluir esse campo depois, com dados reais, custa mais e aumenta o risco de vazamento entre clientes.
@@ -52,7 +52,7 @@ Diagnóstico de rede somente de leitura e monitoramento são candidatos ao incre
 
 | Ambiente | Local | Observação |
 |---|---|---|
-| Laboratório (AD, cliente Windows, GLPI, Zabbix) | Computador da equipe, em rede isolada | Não vai para a VPS |
+| Laboratório (AD, cliente Windows, ferramenta de help desk, Zabbix) | Computador da equipe, em rede isolada | Não vai para a VPS |
 | Plataforma durante o MVP | Junto do laboratório | Dados sintéticos |
 | Plataforma após o MVP | VPS | Ver [etapa 6 do roadmap](../desenvolvimento/roadmap.md) |
 | Modelo de IA | API externa, proposta | A VPS escolhida não tem GPU. Ver [modelo de negócio](modelo-negocio.md#onde-a-ia-roda) |
