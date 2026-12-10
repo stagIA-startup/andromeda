@@ -8,7 +8,7 @@ SaaS B2B que automatiza tarefas repetitivas de TI dentro do ITSM que a empresa j
 
 | Tema | Hipótese atual |
 |---|---|
-| Cliente inicial | Empresas com equipe de TI pequena que já usam GLPI e Active Directory |
+| Cliente inicial | Empresas com equipe de TI pequena que já usam uma ferramenta de help desk e Active Directory |
 | Problema | Chamados simples e repetidos ocupam o tempo da equipe |
 | Solução | A IA interpreta o chamado, escolhe uma operação do catálogo e executa após validação |
 | Diferencial | A empresa mantém seu ITSM; nada roda fora de um catálogo aprovado e auditado |
