@@ -14,8 +14,8 @@ flowchart LR
 | Etapa | Resultado esperado | Critério de saída |
 |---|---|---|
 | 1. Backlog e decisões | RF001–RF015, prioridades e políticas revisados; modelo de IA e hospedagem registrados em ADR | Equipe aprova o recorte do [MVP](../produto/mvp.md), os mapeamentos de identidade e estado e os dados que podem ir ao modelo |
-| 2. Contrato e conector | Contrato comum ITSM, dados de teste de dois fornecedores e plano do conector GLPI | Agente não depende do formato de um fornecedor; código próprio, sem reutilização do TCC |
-| 3. Laboratório isolado | AD em VM, cliente Windows, GLPI, e-mail sintético e Zabbix | Coleta pelo GLPI, API, identidade, TLS e restauração validados |
+| 2. Contrato e conector | Contrato comum ITSM, dados de teste de dois fornecedores e plano do conector da ferramenta de help desk | Agente não depende do formato de um fornecedor; código próprio, sem reutilização do TCC |
+| 3. Laboratório isolado | AD em VM, cliente Windows, ferramenta de help desk, e-mail sintético e Zabbix | Coleta pela ferramenta de help desk, API, identidade, TLS e restauração validados |
 
 As etapas 2 e 3 podem andar em paralelo.
 
@@ -23,7 +23,7 @@ As etapas 2 e 3 podem andar em paralelo.
 
 | Etapa | Resultado esperado | Critério de saída |
 |---|---|---|
-| 4. Fluxo de ponta a ponta | E-mail → GLPI → conector → agentes → política e aprovação → AD → GLPI | Resposta confirmada no GLPI, sem duplicação, com recuperação de falhas e testes negativos de segurança |
+| 4. Fluxo de ponta a ponta | E-mail → ferramenta de help desk → conector → agentes → política e aprovação → AD → ferramenta de help desk | Resposta confirmada na ferramenta de help desk, sem duplicação, com recuperação de falhas e testes negativos de segurança |
 | 5. Validação do produto | Metas do MVP medidas, com custo de IA por chamado e limitações | Resultados reproduzíveis e revisados pela equipe |
 
 As entrevistas do [modelo de negócio](../produto/modelo-negocio.md#validacao-com-clientes) podem começar nesta fase ou antes. Elas não dependem de código.
@@ -69,7 +69,7 @@ Quatro frentes, uma por sócio como responsável principal. Nomes a definir pela
 
 | Frente | Repositório | Primeiras entregas |
 |---|---|---|
-| Backend e integração GLPI | `whirlpool` | Contrato ITSM, conector, políticas e auditoria |
+| Backend e integração com a ferramenta de help desk | `whirlpool` | Contrato ITSM, conector, políticas e auditoria |
 | Agentes e IA | `triangulum` | Conjunto de 50 chamados rotulados, comparação de modelos e orquestrador |
 | Painel e contato com clientes | `sombrero` | Entrevistas, tela de aprovações e acompanhamento |
 | Infraestrutura e segurança | `pinwheel-lab` | Laboratório, VPS, backup, monitoramento e conector local |
@@ -79,13 +79,13 @@ Quatro frentes, uma por sócio como responsável principal. Nomes a definir pela
 1. Aprovar o recorte e as metas do MVP.
 2. Registrar em ADR a hospedagem em VPS e a escolha do modelo de IA.
 3. Montar o conjunto de 50 chamados e comparar modelos por acerto e custo.
-4. Subir o laboratório com AD e GLPI.
+4. Subir o laboratório com AD e ferramenta de help desk.
 5. Marcar as primeiras entrevistas.
 
 ## Limites do roadmap
 
 GPO, remediação de rede e agentes cooperativos só entram após novo recorte e revisão de riscos. O uso por várias empresas depende da etapa 7. Concluir uma etapa não marca automaticamente seus requisitos como concluídos: aplicar a [Definition of Done](definition-of-done.md).
 
-GLPI é o primeiro ITSM. Zammad, Jira Service Management, ServiceNow e outros entram somente após análise de API, identidade, limites, estados e segurança, sem prazo presumido.
+A integração começa por uma única ferramenta de help desk. Zammad, Jira Service Management, ServiceNow e outras entram somente após análise de API, identidade, limites, estados e segurança, sem prazo presumido.
 
 A [ADR-001](../arquitetura/decisoes/001-integracao-itsm.md) vale para todas as etapas: não construir um portal ITSM completo nem transferir o atendimento oficial para a plataforma. Integração direta de e-mail é estudo futuro opcional.
