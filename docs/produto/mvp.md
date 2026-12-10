@@ -7,7 +7,7 @@ Recorte candidato para validação pela equipe. **Não aprovado nem implementado
 ## Fluxo demonstrado
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Chamado ou e-mail no GLPI] --> B[Conector lê e normaliza]
     B --> C[IA escolhe a operação e preenche os parâmetros]
     C --> D[Validador e política conferem]
