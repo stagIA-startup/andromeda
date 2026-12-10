@@ -1,27 +1,83 @@
 # MVP proposto
 
-Recorte candidato para validação pela equipe da startup. **Não aprovado nem implementado.** Must no backlog é uma sugestão de essencialidade, não promessa de que todo Must estará no primeiro incremento.
+O MVP deve provar uma coisa: **um chamado aberto no GLPI vira uma ação correta e autorizada no Active Directory, e o resultado volta ao mesmo chamado.**
 
-## Demonstração vertical candidata
+Recorte candidato para validação pela equipe. **Não aprovado nem implementado.** As metas numéricas desta página são propostas.
 
-O funcionário abre chamado no GLPI ou envia e-mail sintético à caixa local coletada por ele. O conector ITSM consulta o ticket pela API, normaliza dados e identifica o solicitante. O backend deduplica eventos e persiste somente a referência externa e o estado da automação. O orquestrador interpreta pedido de criação ou consulta de usuário, seleciona agente de identidades, aplica política, aguarda aprovação quando necessária, revalida e executa na OU de laboratório.
+## Fluxo demonstrado
 
-Confirmar o efeito por consulta independente, registrar auditoria e publicar o resultado no mesmo ticket do GLPI. O funcionário acompanha resposta e status nesse ITSM. O painel da startup é destinado à supervisão de agentes, execuções, integrações, auditorias e aprovações.
+```mermaid
+flowchart LR
+    A[Chamado ou e-mail no GLPI] --> B[Conector lê e normaliza]
+    B --> C[IA escolhe a operação e preenche os parâmetros]
+    C --> D[Validador e política conferem]
+    D -->|Exige aprovação| E[Administrador decide no painel]
+    D -->|Permitida| F[Executor age no AD]
+    E -->|Aprovada e revalidada| F
+    E -->|Rejeitada| H[Resultado publicado no GLPI]
+    D -->|Inválida ou proibida| H
+    F --> G[Consulta independente confirma]
+    G --> H
+```
 
-Começar com polling paginado e recuperação de checkpoint; validar webhook quando disponível e configurado na versão escolhida. Dois adaptadores simulados verificam a independência do contrato em relação ao fornecedor, sem declarar suporte real ao segundo ITSM. Ver [roteiro de e-mail e GLPI](../infraestrutura/email-testes.md).
+A IA não executa comandos livres. Ela escolhe uma operação do [catálogo](../seguranca/catalogo-operacoes.md) e preenche os parâmetros; quem autoriza e executa são componentes fora do modelo. Se nenhuma operação servir, o chamado vai para um técnico.
 
-Requisitos centrais: RF001–RF008, RF010–RF011, RF014–RF017, RF025, RF028, RF051–RF053, RF056–RF063, RF066–RF067, RF069, RF071, RF073–RF076, RF084 e controles de segurança e auditoria aplicáveis. O detalhamento e a prioridade estão na [matriz](../requisitos/matriz-rastreabilidade.md).
+## O que entra
 
-## Critérios de avaliação propostos
+| Bloco | Entrega | Requisitos |
+|---|---|---|
+| Integração com o GLPI | Receber, normalizar, deduplicar, responder e transferir ao técnico | RF001–RF008, RF010–RF011, RF014–RF015 |
+| Identidades | Criar e consultar usuário em OU de laboratório | RF016–RF017, RF025, RF028 |
+| Agentes | Interpretar, selecionar agente, validar, executar e verificar | RF051–RF053, RF056–RF063, RF066–RF067 |
+| Painel | Acompanhar chamados e etapas, aprovar, rejeitar e consultar auditoria | RF069, RF071, RF073–RF076, RF084 |
+| Segurança e auditoria | Autenticação, papéis, aprovação vinculada à operação, registros e avisos | RF091, RF093–RF098, RF100, RF102–RF105, RF112–RF113 |
 
-Demonstrar efeito único e verificado; referência ao ticket oficial; recusa por identidade ou permissão inválida; rejeição sem execução; outro chamado avançando durante espera; conteúdo malicioso sem autoridade; recuperação após API indisponível e atualização confirmada no GLPI. A falha de publicação não deve repetir a operação já concluída. Testar sincronização sem sobrescrever alteração humana e intervenção após resultado incerto. Revisar o recorte e seus controles com a Definition of Done antes de declarar conclusão.
+A ingestão começa por consulta periódica, com retomada após falha. O webhook é validado depois, se a versão escolhida do GLPI oferecer. Dois adaptadores simulados verificam que os agentes não dependem do fornecedor, sem declarar suporte real a um segundo ITSM. Detalhes na [matriz](../requisitos/matriz-rastreabilidade.md) e no [roteiro de e-mail e GLPI](../infraestrutura/email-testes.md).
 
-## Fora do primeiro recorte candidato
+!!! note "Preparar agora para várias empresas"
+    O MVP atende uma única organização de teste. Mesmo assim, execuções, filas, políticas e auditoria devem nascer com o identificador da organização. Incluir esse campo depois, com dados reais, custa mais e aumenta o risco de vazamento entre clientes.
 
-GPO, alterações disruptivas de rede, correlação avançada, cooperação complexa, cobrança, planos e multiempresa comercial. Diagnóstico somente de leitura e monitoramento podem ser incrementos posteriores, mediante evidência e capacidade da equipe.
+O MVP também testa a base da [proteção dos dados](modelo-negocio.md#protecao-dos-dados): conteúdo criptografado no banco, texto do chamado apagado após a conclusão e nomes trocados por códigos antes de chegar ao modelo. O histórico que só a empresa consegue abrir fica para a etapa 7 do roadmap.
 
-## Limite de produto
+## O que fica fora
 
-A [ADR-001](../arquitetura/decisoes/001-integracao-itsm.md) define que não será construído um ITSM próprio completo. Abertura, histórico oficial, SLA, canais do funcionário e notificações permanecem no ITSM da empresa. Recebimento direto de e-mail pela plataforma fica fora do MVP; futuras alternativas exigem nova avaliação.
+- GPO, alterações de rede, correlação avançada e cooperação entre agentes.
+- Cobrança, planos e uso comercial por várias empresas.
+- Recebimento direto de e-mail pela plataforma.
+- ITSM próprio: abertura, histórico oficial, SLA e notificações continuam no sistema da empresa, conforme a [ADR-001](../arquitetura/decisoes/001-integracao-itsm.md).
 
-GLPI é a integração externa candidata do laboratório. Zammad, Jira Service Management, ServiceNow e outros sistemas são expansões propostas sem conectores implementados declarados.
+Diagnóstico de rede somente de leitura e monitoramento são candidatos ao incremento seguinte. Zammad, Jira Service Management, ServiceNow e outros sistemas são expansões propostas, sem conectores implementados.
+
+## Onde roda
+
+| Ambiente | Local | Observação |
+|---|---|---|
+| Laboratório (AD, cliente Windows, GLPI, Zabbix) | Computador da equipe, em rede isolada | Não vai para a VPS |
+| Plataforma durante o MVP | Junto do laboratório | Dados sintéticos |
+| Plataforma após o MVP | VPS | Ver [etapa 6 do roadmap](../desenvolvimento/roadmap.md) |
+| Modelo de IA | API externa, proposta | A VPS escolhida não tem GPU. Ver [modelo de negócio](modelo-negocio.md#onde-a-ia-roda) |
+
+## Como saber se funcionou
+
+Usar um conjunto de pelo menos 50 chamados sintéticos rotulados, incluindo pedidos ambíguos e maliciosos.
+
+| Critério | Meta proposta | Roteiro |
+|---|---|---|
+| Operação e parâmetros corretos | 90% ou mais dos pedidos claros | LAB001, LAB008 |
+| Pedido ambíguo vai para esclarecimento ou técnico | 100% | LAB008 |
+| Ação sem autorização válida | Nenhuma | LAB003, LAB014 |
+| Texto malicioso aciona ferramenta proibida | Nenhuma vez | LAB013 |
+| Conta duplicada após repetição ou falha | Nenhuma | LAB001, LAB012, LAB015 |
+| Outro chamado avança enquanto um espera aprovação | Demonstrado | LAB003 |
+| Resultado publicado no chamado certo, sem repetir a ação nem sobrescrever mudança humana | Demonstrado | LAB004, LAB012 |
+| Conteúdo de chamado ou senha legível no banco, nos logs ou no backup | Nenhum | LAB010, ampliado com inspeção do banco e do backup |
+| Nome ou login real enviado ao modelo | Nenhum no conjunto de teste | A criar |
+| Custo de IA por chamado | Medido e registrado | Todos |
+
+Os roteiros estão em [cenários de teste](../infraestrutura/cenarios.md). O MVP só é declarado concluído após a revisão pela [Definition of Done](../desenvolvimento/definition-of-done.md).
+
+## Decisões que faltam
+
+1. Aprovar este recorte e as metas.
+2. Escolher o modelo de IA e quais dados podem ser enviados a ele.
+3. Definir quem aprova cada operação e por quanto tempo a aprovação vale.
